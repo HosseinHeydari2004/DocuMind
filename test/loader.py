@@ -10,8 +10,6 @@ def test_markdown_loader(path):
     return loader.load(path)
 
 
+
 if __name__ == '__main__':
-    path = r"D:\AI Source\Rag_torurial\README.md"
-    print(
-        test_markdown_loader(path)
-    )
+    pass
