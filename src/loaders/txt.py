@@ -1,20 +1,21 @@
 from pathlib import Path
 from .base import BaseLoader
 import uuid
-from src.schema.loader import LoadedDocument
+from src.schema.loader import Document
 from src.errors.loader import LoadedError
 from langchain_community.document_loaders import TextLoader
+
 
 class TXTLoader(BaseLoader):
     def __init(self):
         pass
 
-    def load(self, path: Path | str) -> LoadedDocument:
+    def load(self, path: Path | str) -> list[Document]:
         try:
             loader = TextLoader(file_path=path, autodetect_encoding=True)
             raw_document = loader.load()
             return [
-                LoadedDocument(
+                Document(
                     text=doc.page_content,
                     section_title=doc.metadata.get("title", ""),
                     page_number=doc.metadata.get("page", None),

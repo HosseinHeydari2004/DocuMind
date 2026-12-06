@@ -3,20 +3,20 @@ from .base import BaseLoader
 from typing import List
 import uuid
 from langchain_community.document_loaders import UnstructuredWordDocumentLoader
-from src.schema.loader import LoadedDocument
+from src.schema.loader import Document
 from src.errors.loader import LoadedError
 
 class DOCXLoader(BaseLoader):
     def __init__(self):
         pass
 
-    def load(self, path: Path | str) -> List[LoadedDocument]:
+    def load(self, path: Path | str) -> List[Document]:
         try:
 
             loader = UnstructuredWordDocumentLoader(path)
             raw_documents = loader.load()
             return [
-                LoadedDocument(
+                Document(
                     text=doc.page_content,
                     section_title=doc.metadata.get("title", ""),
                     page_number=doc.metadata.get("page", None),

@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field, field_validator
 
-class LoadedDocument(BaseModel):
+class Document(BaseModel):
     text: str
     section_title: str | None = None
     page_number:int | None = Field(default=None, ge=0)

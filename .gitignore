@@ -17,3 +17,4 @@ env/
 .coverage
 htmlcov/
 src/schema/__pycache__/
+*.zip

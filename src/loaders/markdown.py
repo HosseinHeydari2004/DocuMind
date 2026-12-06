@@ -1,6 +1,6 @@
 from pathlib import Path
 from typing import List
-from src.schema.loader import LoadedDocument
+from src.schema.loader import Document
 import uuid
 from src.errors.loader import LoadedError
 from langchain_community.document_loaders import UnstructuredMarkdownLoader
@@ -11,12 +11,12 @@ class MarkdownLoader(BaseLoader):
     def __init__(self):
         pass
 
-    def load(self, path: Path | str) -> List[LoadedDocument]:
+    def load(self, path: Path | str) -> List[Document]:
         try:
             loader = UnstructuredMarkdownLoader(file_path=path, include_page_breaks=True)
             raw_documents = loader.load()
             return [
-                LoadedDocument(
+                Document(
                     text=doc.page_content,
                     section_title=doc.metadata.get("title", ""),
                     page_number=doc.metadata.get("page", None),

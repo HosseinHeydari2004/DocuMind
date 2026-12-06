@@ -4,7 +4,7 @@ from typing import List
 from src.errors.loader import LoadedError
 from langchain_community.document_loaders import PyMuPDFLoader
 
-from schema.loader import LoadedDocument
+from schema.loader import Document
 from .base import BaseLoader
 
 
@@ -14,14 +14,14 @@ class PDFLoader(BaseLoader):
     def __init__(self):
         pass
 
-    def load(self, path: Path | str) -> List[LoadedDocument]:
+    def load(self, path: Path | str) -> List[Document]:
         try:
             loader = PyMuPDFLoader(
                 file_path=path
             )
             raw_document = loader.load()
             return [
-                LoadedDocument(
+                Document(
                     text=doc.page_content,
                     section_title=doc.metadata.get("title", ""),
                     page_number=doc.metadata.get("page", None),
