@@ -8,6 +8,7 @@ class DocxCleaner(BaseCleaner):
     def __init__(self):
         pass
 
+    @staticmethod
     def _normalize_whitespace(self, text: str) -> str:
         text = re.sub(r'[\u00A0\u2000-\u200A\u202F\u205F\u3000]', ' ', text)
         text = re.sub(r'[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]', '', text)
@@ -16,12 +17,14 @@ class DocxCleaner(BaseCleaner):
         text = re.sub(r'[ \t]+$', '', text, flags=re.MULTILINE)
         return text
 
+    @staticmethod
     def _normalize_structure(self, text: str) -> str:
         text = text.replace('\r\n', '\n').replace('\r', '\n')
         text = re.sub(r'\n{2,}', '\n', text)
         text = text.strip()
         return text
 
+    @staticmethod
     def _remove_blank_and_duplicates(self, text: str, sep: str = '\n') -> str:
         seen = set()
         result = []
@@ -35,6 +38,7 @@ class DocxCleaner(BaseCleaner):
             result.append(line)
         return sep.join(result)
 
+    @staticmethod
     def _normalize_unicode_and_punct(self, text: str) -> str:
         import unicodedata
         text = unicodedata.normalize('NFC', text)
@@ -50,6 +54,7 @@ class DocxCleaner(BaseCleaner):
         return text
 
     @staticmethod
+    @property
     def _get_cleaner(self) -> List[Callable]:
         return [
             self._remove_blank_and_duplicates,
@@ -59,7 +64,7 @@ class DocxCleaner(BaseCleaner):
         ]
 
     def clean(self, text: str) -> str:
-        cleaners = self._get_cleaner()
+        cleaners = self._get_cleaner
         for cleaner in cleaners:
             text = cleaner(text)
         return text
