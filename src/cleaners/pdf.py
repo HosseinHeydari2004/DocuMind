@@ -1,5 +1,7 @@
 from typing import Callable
-from .base import BaseCleaner
+
+from errors.error import CleaningError
+from .base import BaseCleaner, CleanerType
 import re
 from collections import Counter
 
@@ -90,9 +92,8 @@ class PDFCleaner(BaseCleaner):
 
         return "\f".join(cleaned_pages)
 
-    @staticmethod
     @property
-    def _get_cleaner(self) -> list[Callable]:
+    def get_cleaners(self) -> CleanerType:
         return [
             self._normalize_unicode,
             self._fix_broken_words,
@@ -103,7 +104,9 @@ class PDFCleaner(BaseCleaner):
         ]
 
     def clean(self, text: str) -> str:
-        cleaners = self._get_cleaner
-        for cleaner in cleaners:
-            text = cleaner(text)
+        for cleaner in self.get_cleaners:
+            try:
+                text = cleaner(text)
+            except Exception as e:
+                raise CleaningError(f"Failed to clean {cleaner.__name__}: {e}")
         return text

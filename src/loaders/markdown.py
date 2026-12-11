@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import List
 from src.schema.loader import Document
 import uuid
-from src.errors.loader import LoadedError
+from src.errors.error import LoadingError
 from langchain_community.document_loaders import UnstructuredMarkdownLoader
 from .base import BaseLoader
 
@@ -27,4 +27,4 @@ class MarkdownLoader(BaseLoader):
                 for doc in raw_documents
             ]
         except Exception as e:
-            raise LoadedError(f"Error loading {path}") from e
+            raise LoadingError(f"Error loading {path}") from e

@@ -1,7 +1,7 @@
 import uuid
 from pathlib import Path
 from typing import List
-from src.errors.loader import LoadedError
+from src.errors.error import LoadingError
 from langchain_community.document_loaders import PyMuPDFLoader
 
 from schema.loader import Document
@@ -33,6 +33,6 @@ class PDFLoader(BaseLoader):
                 for doc in raw_document
             ]
         except Exception as e:
-            raise LoadedError(f"Failed to load PDF: '{path}'") from e
+            raise LoadingError(f"Failed to load PDF: '{path}'") from e
 
 

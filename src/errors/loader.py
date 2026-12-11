@@ -1,2 +1,0 @@
-class LoadedError(Exception):
-    pass

@@ -4,7 +4,7 @@ from typing import List
 import uuid
 from langchain_community.document_loaders import UnstructuredWordDocumentLoader
 from src.schema.loader import Document
-from src.errors.loader import LoadedError
+from src.errors.error import LoadingError
 
 class DOCXLoader(BaseLoader):
     def __init__(self):
@@ -27,4 +27,4 @@ class DOCXLoader(BaseLoader):
                 for doc in raw_documents
             ]
         except Exception as e:
-            raise LoadedError(f"Failed to load {path}") from e
+            raise LoadingError(f"Failed to load {path}") from e

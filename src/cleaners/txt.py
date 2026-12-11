@@ -1,7 +1,8 @@
 import re
 from typing import Callable
 
-from .base import BaseCleaner
+from errors.error import CleaningError
+from .base import BaseCleaner, CleanerType
 
 
 class TXTCleaner(BaseCleaner):
@@ -40,9 +41,8 @@ class TXTCleaner(BaseCleaner):
         import unicodedata
         return unicodedata.normalize('NFC', text)
 
-    @staticmethod
     @property
-    def _get_cleaner(self) -> list[Callable]:
+    def get_cleaners(self) -> CleanerType:
         return [
             self.normalize_whitespace,
             self._remove_invisible,
@@ -52,7 +52,9 @@ class TXTCleaner(BaseCleaner):
         ]
 
     def clean(self, text: str) -> str:
-        cleaners = self._get_cleaner
-        for cleaner in cleaners:
-            text = cleaner(text)
+        for cleaner in self.get_cleaners():
+            try:
+                text = cleaner(text)
+            except Exception as e:
+                raise CleaningError(f"Failed to clean {cleaner.__name__}: {e}")
         return text

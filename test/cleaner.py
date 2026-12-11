@@ -1,25 +1,17 @@
-from src.loaders.txt import TXTLoader
-from src.cleaners.txt import (
-    normalize_whitespace, normalize_newlines,
-    normalize_unicode, remove_invisible,
-    trim_structure
-)
+from src.loaders.markdown import MarkdownLoader
+from src.cleaners.markdown import MarkdownCleaner
 
-loader = TXTLoader()
+loader = MarkdownLoader()
 loaded = loader.load(
-    path=r"C:\Users\hosse\OneDrive\Desktop\New Text Document.txt"
+    path=r"C:\Users\hosse\Downloads\README (2).md"
 )
+print(loaded[0].text)
 
-text :str = ""
+# cleaner = MarkdownCleaner()
+#
+# text: str | None = ""
 
-for element in loaded:
-    text = element.text
-    for cleaner in (
-            normalize_whitespace,
-            normalize_newlines,
-            normalize_unicode,
-            remove_invisible,
-            trim_structure):
-        text = cleaner(text)
-
-print(text)
+# for element in loaded:
+#     text = cleaner.clean(text=element.text)
+#
+# print(text)
